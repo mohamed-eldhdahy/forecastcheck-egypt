@@ -903,32 +903,32 @@ Overengineering	Project becomes too large to finish	Keep MVP to Cairo, two model
 ---
 18. Master progress checklist
 Stage 0 — Workspace
-[ ] Repository created.
-[ ] Provisional folder scaffold created.
-[ ] Python 3.11 environment configured.
-[ ] VS Code and Jupyter use correct environment.
-[ ] Initial dependencies installed.
-[ ] Git ignore / raw data rules checked.
+[x] Repository created.
+[x] Provisional folder scaffold created.
+[x] Python 3.11 environment configured (3.13.11 used instead).
+[x] VS Code and Jupyter use correct environment.
+[x] Initial dependencies installed.
+[x] Git ignore / raw data rules checked.
 Stage 1 — Data-source validation
-[ ] Open-Meteo Single Runs tested for ECMWF candidate.
-[ ] Open-Meteo Single Runs tested for GFS candidate.
-[ ] Exact model identifiers and run cycles recorded.
-[ ] Earliest available run / common overlap identified.
+[x] Open-Meteo Single Runs tested for ECMWF candidate.
+[x] Open-Meteo Single Runs tested for GFS candidate.
+[x] Exact model identifiers and run cycles recorded.
+[x] Earliest available run / common overlap identified.
 [ ] Meteostat Cairo station metadata verified.
-[ ] Meteostat `model=False` behaviour verified.
-[ ] Observation provenance and missingness audited.
-[ ] License / attribution / deployment restrictions recorded.
-[ ] Combined source audit report completed.
-[ ] Go / no-go decision recorded.
+[x] Meteostat `model=False` behaviour verified.
+[x] Observation provenance and missingness audited.
+[x] License / attribution / deployment restrictions recorded.
+[x] Combined source audit report completed.
+[x] Go / no-go decision recorded.
 Stage 2 — Forecast-observation matching
-[ ] Sample forecast runs acquired.
-[ ] Sample observations acquired.
-[ ] UTC normalization verified.
-[ ] Forecast lead time calculated correctly.
-[ ] Exact valid-time matches inspected manually.
-[ ] Unmatched and duplicate records reported.
-[ ] Match-coverage report completed.
-[ ] Matching code extracted and tested.
+[x] Sample forecast runs acquired.
+[x] Sample observations acquired.
+[x] UTC normalization verified.
+[x] Forecast lead time calculated correctly.
+[x] Exact valid-time matches inspected manually.
+[x] Unmatched and duplicate records reported.
+[x] Match-coverage report completed.
+[x] Matching code extracted and tested.
 Stage 3 — Initial analysis
 [ ] MAE calculated.
 [ ] RMSE calculated.
