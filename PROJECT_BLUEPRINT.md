@@ -930,14 +930,14 @@ Stage 2 — Forecast-observation matching
 [x] Match-coverage report completed.
 [x] Matching code extracted and tested.
 Stage 3 — Initial analysis
-[ ] MAE calculated.
-[ ] RMSE calculated.
-[ ] Mean bias calculated.
-[ ] Median / P90 absolute error calculated.
-[ ] Model comparison made on common matched records.
-[ ] Error distributions inspected.
-[ ] Initial charts produced.
-[ ] Initial findings and limitations documented.
+[x] MAE calculated.
+[x] RMSE calculated.
+[x] Mean bias calculated.
+[x] Median / P90 absolute error calculated.
+[x] Model comparison made on common matched records.
+[x] Error distributions inspected.
+[x] Initial charts produced.
+[x] Initial findings and limitations documented.
 Stage 4 — Final specification
 [ ] Models, stations, dates, and variables frozen.
 [ ] MVP product features frozen.

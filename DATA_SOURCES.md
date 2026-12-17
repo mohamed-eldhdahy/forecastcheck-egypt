@@ -11,3 +11,7 @@
 
 Timestamp verification used the Iowa State University (IEM) METAR archive.
 Educational and analytical use. Not for safety-critical decisions.
+
+Known data issue: Meteostat shows 3 C for station 62366 at 2026-09-03 18:00 UTC, while the raw METAR
+report (checked in the Iowa State archive) says 33 C. That hour is excluded from verification through
+`configs/observation_exclusions.csv`; see `reports/initial_analysis/outlier_investigation.md`.

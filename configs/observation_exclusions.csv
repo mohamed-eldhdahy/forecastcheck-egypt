@@ -1,0 +1,2 @@
+station_id,valid_time_utc,observed_temp_c,reason,evidence
+62366,2026-09-03 18:00:00,3.0,Meteostat value contradicted by the raw METAR report,"The raw METAR HECA 031800Z 01009KT 6000 NSC 33/14 Q1009 (IEM archive) reports 33 C. Adjacent Meteostat hours are 33 C (17:00) and 30 C (19:00). Both models forecast about 30 C."
