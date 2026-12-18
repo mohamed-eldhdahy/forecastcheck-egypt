@@ -91,7 +91,12 @@ Hours that differ by 5 C or more:
 - 2026-08-29 12:00 UTC: Meteostat 37 C, archive 26 C
 - 2026-09-03 18:00 UTC: Meteostat 3 C, archive 33 C
 
-Of these, hours not in the exclusion list: 2026-04-23 08:00, 2026-08-29 12:00.
+Reviewed and kept (the archive report is the outlier, not Meteostat):
+
+- 2026-04-23 08:00 UTC: Meteostat 26 C, archive 16 C. The archive's 08:00 report is the outlier; Meteostat's value is consistent. The archive report HECA 230800Z 04007KT CAVOK 16/M02 Q1013 (no NOSIG) sits between reports of 25 C (07:30) and 26 C (08:30). Meteostat hourly values are 24, 26, 27 C. Forecasts for this hour are 23.5 to 26.2 C.
+- 2026-08-29 12:00 UTC: Meteostat 37 C, archive 26 C. The archive's 12:00 report is the outlier; Meteostat's value is consistent. The archive report HECA 291200Z 31008KT CAVOK 26/16 Q1009 (no NOSIG) sits between reports of 37 C (11:30) and 36 C (12:30), and its pressure differs from them (Q1009 against Q1005). Meteostat hourly values are 36, 37, 36 C. Forecasts for this hour are 37.5 to 38.6 C.
+
+Hours that are neither excluded nor reviewed: none.
 
 ## Treatment
 

@@ -15,3 +15,7 @@ Educational and analytical use. Not for safety-critical decisions.
 Known data issue: Meteostat shows 3 C for station 62366 at 2026-09-03 18:00 UTC, while the raw METAR
 report (checked in the Iowa State archive) says 33 C. That hour is excluded from verification through
 `configs/observation_exclusions.csv`; see `reports/initial_analysis/outlier_investigation.md`.
+
+The independent archive also contains isolated odd reports (for example 2026-04-23 08:00 and
+2026-08-29 12:00 UTC). These were reviewed against neighbouring reports and the forecasts, and
+Meteostat's values were kept (`configs/observation_reviewed_kept.csv`).
