@@ -595,6 +595,12 @@ A managed PostgreSQL service with a persistent database.
 Object storage for immutable Parquet extracts plus a database for analytical serving.
 A small hosted service only after access terms and storage requirements are clear.
 Do not select a hosted provider purely because it has a free tier; confirm current quotas, sleep behaviour, persistence, network access, and billing terms at implementation time.
+Multi-city amendment (decided 2026-12-18)
+The MVP supports multiple Egyptian cities through a shared, configuration-driven pipeline (configs/cities.yaml). Cairo (Meteostat 62366, HECA) stays the frozen Stage 3 benchmark. Candidate stations, not yet approved: Alexandria / Nouzha (62318, HEAX), Luxor (62405, HELX), Hurghada (62463, HEGN).
+A candidate is included only after passing the same station-validation gates as Cairo (metadata and coordinates, actual hourly availability with model=False, observation source classes, completeness, value plausibility, timestamp and convention check against the IEM archive, station-to-grid distance, common evaluation period). Inventory date ranges are not evidence of coverage. Thresholds are fixed before looking at candidate data. See docs/project_specification.md section 6.
+Location-level MAE, RMSE and bias stay primary. No overall metric is shown without a documented weighting (docs/decisions/ADR-0004). The dashboard has a single-select location selector and a city comparison page.
+Unchanged: models, temperature only, forecast horizons, 00 UTC initialization, manual refresh, PostgreSQL, Power BI Desktop.
+Station validation runs as Stage 4 work before the scope freeze. Stage 5 does not start until it is complete.
 Final specification deliverables
 `docs/project_specification.md` — approved requirements and MVP acceptance criteria.
 `docs/data_dictionary.md` — fields, types, units, definitions, and provenance.
@@ -646,7 +652,7 @@ Open-Meteo Single Runs / Forecast API         Meteostat hourly station observati
 9.1 Proposed database entities
 Do not create these tables before Stage 4 confirms the requirements. They are a design candidate.
 Entity / table	Purpose
-`dim_location`	Project city / location and requested coordinates
+`dim_location`	Project city / location, requested coordinates, and status (benchmark / candidate / validated / rejected)
 `dim_station`	Observation station metadata and station identifiers
 `dim_weather_model`	Provider, model name, model identifier, resolution, and metadata
 `forecast_run`	One model initialization/run, run timestamp, source, retrieval metadata
@@ -654,8 +660,11 @@ Entity / table	Purpose
 `fact_observation_hourly`	Observation values by station, valid time, variable, and provenance
 `fact_forecast_verification`	Matched forecast and observation with error fields
 `etl_run_log`	Ingestion run status, row counts, errors, and duration
+`location_station`	Which station represents which location, and for what period
+`observation_review`	Evidence-backed exclusions and reviewed-and-kept observation hours
+`station_validation_result`	Pass / fail result of every station-validation gate per location
 Important grain / key rules
-A forecast is identified by model + run initialization + location/grid + valid time + variable (and units where needed).
+A forecast is identified by model + run initialization + location/grid + valid time + variable (and units where needed). In the MVP the variable is temperature only, and the location is part of the run key.
 An observation is identified by station + valid time + variable + source/provenance when the source can report duplicate records.
 A verification row references exactly one forecast record and one eligible observation record.
 Keep raw payloads separately; database rows should be traceable to their raw source response.
@@ -946,6 +955,13 @@ Stage 4 — Final specification
 [ ] Refresh / storage design approved.
 [ ] Public deployment / license decision made.
 [ ] Final project specification written.
+[ ] Cairo Stage 3 benchmark tagged and declared frozen.
+[ ] Multi-city location registry designed (configs/cities.yaml).
+[ ] Station-validation gates and thresholds fixed (before candidate data is examined).
+[ ] Station validation completed for Cairo (control) and the three candidates.
+[ ] Validated locations approved by the project owner; rejected locations documented.
+[ ] Aggregation and weighting method documented.
+[ ] Dashboard location selector and city comparison page specified.
 Stages 5–10 — Implementation and presentation
 [ ] Reusable ingestion clients built.
 [ ] Validation and logging implemented.
