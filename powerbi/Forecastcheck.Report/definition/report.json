@@ -37,6 +37,57 @@
           "type": "BaseTheme"
         }
       ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "chart_bias.png",
+          "path": "chart_bias.png",
+          "type": "Image"
+        },
+        {
+          "name": "chart_columns.png",
+          "path": "chart_columns.png",
+          "type": "Image"
+        },
+        {
+          "name": "chart_wave.png",
+          "path": "chart_wave.png",
+          "type": "Image"
+        },
+        {
+          "name": "cloud_sun.png",
+          "path": "cloud_sun.png",
+          "type": "Image"
+        },
+        {
+          "name": "compare.png",
+          "path": "compare.png",
+          "type": "Image"
+        },
+        {
+          "name": "database.png",
+          "path": "database.png",
+          "type": "Image"
+        },
+        {
+          "name": "insight.png",
+          "path": "insight.png",
+          "type": "Image"
+        },
+        {
+          "name": "thermometer_blue.png",
+          "path": "thermometer_blue.png",
+          "type": "Image"
+        },
+        {
+          "name": "thermometer_teal.png",
+          "path": "thermometer_teal.png",
+          "type": "Image"
+        }
+      ]
     }
   ],
   "settings": {

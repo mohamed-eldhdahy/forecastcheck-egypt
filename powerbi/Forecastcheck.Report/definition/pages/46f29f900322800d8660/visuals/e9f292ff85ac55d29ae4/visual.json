@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e9f292ff85ac55d29ae4",
+  "position": {
+    "x": 48,
+    "y": 996,
+    "z": 30000,
+    "height": 70,
+    "width": 1824,
+    "tabOrder": 30000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Method: daily 00 UTC forecast runs · 2-metre temperature · common paired evaluation sample (5,926 records per model per horizon) · error = forecast − observation, so positive bias means overprediction · station observations are compared with nearby model grid values.",
+                    "textStyle": {
+                      "fontSize": "11.5pt",
+                      "color": "#64748B",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Historical educational analysis, not an operational weather forecasting service. Forecasts: Open-Meteo Single Runs archive (CC BY 4.0). Observations: Meteostat.",
+                    "textStyle": {
+                      "fontSize": "11.5pt",
+                      "color": "#64748B",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

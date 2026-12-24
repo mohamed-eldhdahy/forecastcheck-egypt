@@ -22,9 +22,9 @@ table 'public forecast_verification'
 			            && NOT ISBLANK ( 'public forecast_verification'[error_c] )
 			    ),
 			    ABS ( 'public forecast_verification'[error_c] ))
+		formatString: 0.00
 		lineageTag: c548af63-1cd4-4532-96bf-58e07b434421
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Bias (°C)' =
 			
@@ -36,9 +36,9 @@ table 'public forecast_verification'
 			    ),
 			    'public forecast_verification'[error_c]
 			)
+		formatString: +0.00;-0.00;0.00
 		lineageTag: 95664b13-5a16-4269-89fd-9d91766c25b4
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'RMSE (°C)' =
 			
@@ -52,9 +52,25 @@ table 'public forecast_verification'
 			        POWER ( 'public forecast_verification'[error_c], 2 )
 			    )
 			)
+		formatString: 0.00
 		lineageTag: 6922109c-92a9-493b-9c94-5536da1ae08d
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ECMWF MAE (°C)' = CALCULATE ( [MAE (°C)], 'public forecast_verification'[model_id] = "ecmwf_ifs" )
+		formatString: 0.00
+		lineageTag: 8ac37b95-e537-4830-850c-288599c8b4fd
+
+	measure 'GFS MAE (°C)' = CALCULATE ( [MAE (°C)], 'public forecast_verification'[model_id] = "gfs_global" )
+		formatString: 0.00
+		lineageTag: d4c37168-354a-49f2-834c-eb7cfd0366cb
+
+	measure 'MAE Difference ECMWF - GFS (°C)' = [ECMWF MAE (°C)] - [GFS MAE (°C)]
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 79f31e8e-5cbc-48dd-b0e9-5549d996c440
+
+	measure 'Records per Model' = MINX ( VALUES ( 'public forecast_verification'[model_id] ), [Sample N] )
+		formatString: #,0
+		lineageTag: af215443-9055-4f4e-83a9-37676dfdb7ee
 
 	column station_id
 		dataType: string
@@ -280,6 +296,23 @@ table 'public forecast_verification'
 		sourceColumn: in_common_sample
 
 		annotation SummarizationSetBy = Automatic
+
+	column 'Model Name' = SWITCH ( 'public forecast_verification'[model_id], "ecmwf_ifs", "ECMWF IFS", "gfs_global", "GFS Global", 'public forecast_verification'[model_id] )
+		dataType: string
+		lineageTag: 8b63aaa8-6afe-4696-9bf0-69c94d964e75
+		summarizeBy: none
+
+	column 'Horizon Sort' = SWITCH ( 'public forecast_verification'[horizon], "001-024h", 1, "025-048h", 2, "049-072h", 3 )
+		dataType: int64
+		formatString: 0
+		lineageTag: e53a3851-760e-48ce-abe4-399e4421f06d
+		summarizeBy: none
+
+	column 'Horizon Label' = SWITCH ( 'public forecast_verification'[horizon], "001-024h", "1–24 hours", "025-048h", "25–48 hours", "049-072h", "49–72 hours", 'public forecast_verification'[horizon] )
+		dataType: string
+		lineageTag: 3397ebfe-aca1-44c0-85e5-7714e3316cb9
+		summarizeBy: none
+		sortByColumn: 'Horizon Sort'
 
 	partition 'public forecast_verification' = m
 		mode: import
