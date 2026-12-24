@@ -1,0 +1,294 @@
+table 'public forecast_verification'
+	lineageTag: 3b641231-826a-4651-928b-6be0f2fefd51
+
+	measure 'Sample N' =
+			
+			COUNTROWS (
+			    FILTER (
+			        'public forecast_verification',
+			        'public forecast_verification'[in_common_sample] = TRUE ()
+			            && NOT ISBLANK ( 'public forecast_verification'[error_c] )
+			    )
+			)
+		formatString: 0
+		lineageTag: 4bdcf238-a57d-414d-b238-e27799625ba6
+
+	measure 'MAE (°C)' =
+			
+			AVERAGEX (
+			    FILTER (
+			        'public forecast_verification',
+			        'public forecast_verification'[in_common_sample] = TRUE ()
+			            && NOT ISBLANK ( 'public forecast_verification'[error_c] )
+			    ),
+			    ABS ( 'public forecast_verification'[error_c] ))
+		lineageTag: c548af63-1cd4-4532-96bf-58e07b434421
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Bias (°C)' =
+			
+			AVERAGEX (
+			    FILTER (
+			        'public forecast_verification',
+			        'public forecast_verification'[in_common_sample] = TRUE ()
+			            && NOT ISBLANK ( 'public forecast_verification'[error_c] )
+			    ),
+			    'public forecast_verification'[error_c]
+			)
+		lineageTag: 95664b13-5a16-4269-89fd-9d91766c25b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'RMSE (°C)' =
+			
+			SQRT (
+			    AVERAGEX (
+			        FILTER (
+			            'public forecast_verification',
+			            'public forecast_verification'[in_common_sample] = TRUE ()
+			                && NOT ISBLANK ( 'public forecast_verification'[error_c] )
+			        ),
+			        POWER ( 'public forecast_verification'[error_c], 2 )
+			    )
+			)
+		lineageTag: 6922109c-92a9-493b-9c94-5536da1ae08d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column station_id
+		dataType: string
+		lineageTag: 7f4df0f2-ca1a-42ec-8b41-28fbb353d7bd
+		summarizeBy: none
+		sourceColumn: station_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_id
+		dataType: string
+		lineageTag: 35d78287-bf78-40c0-9cc8-bf0353c2142a
+		summarizeBy: none
+		sourceColumn: model_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_init_time_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fa173234-649a-433f-986b-8d89b6977d19
+		summarizeBy: none
+		sourceColumn: run_init_time_utc
+
+		variation Variation
+			isDefault
+			relationship: 0a7f96fb-1e29-44b1-beee-1eaf1a4a0d58
+			defaultHierarchy: LocalDateTable_fc3a881c-807b-49dc-acb5-fe372aa7a7ff.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_time_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c76a3ad9-aba5-417b-86cc-6d89a1a70973
+		summarizeBy: none
+		sourceColumn: valid_time_utc
+
+		variation Variation
+			isDefault
+			relationship: 8e72ca4c-6bbd-4107-b226-6b8bfbb9ce0c
+			defaultHierarchy: LocalDateTable_a1ebd682-c5ac-4584-bbb4-7964a94bb045.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column lead_hours
+		dataType: int64
+		formatString: 0
+		lineageTag: 922f588d-e2cf-4a9e-a3e0-4f870dbb5ada
+		summarizeBy: sum
+		sourceColumn: lead_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	column horizon
+		dataType: string
+		lineageTag: 1382b554-089e-4f9c-8841-e586f1f96246
+		summarizeBy: none
+		sourceColumn: horizon
+
+		annotation SummarizationSetBy = Automatic
+
+	column forecast_temp_c
+		dataType: double
+		lineageTag: da639f4d-43eb-4b06-aabd-c8c3c2a19085
+		summarizeBy: sum
+		sourceColumn: forecast_temp_c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column observed_temp_c
+		dataType: double
+		lineageTag: a3edf80b-88f1-4590-886c-7d064865c35a
+		summarizeBy: sum
+		sourceColumn: observed_temp_c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column error_c
+		dataType: double
+		lineageTag: b43f4411-16f1-4071-8355-5765146372ad
+		summarizeBy: sum
+		sourceColumn: error_c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column observation_source
+		dataType: string
+		lineageTag: 97858602-20f9-450f-b5b5-151127c7f7ec
+		summarizeBy: none
+		sourceColumn: observation_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_provider
+		dataType: string
+		lineageTag: bd6dd8db-9e15-4336-ac61-b175f30c4be6
+		summarizeBy: none
+		sourceColumn: observation_provider
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_model_filled
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d213b00b-5ae1-417a-a7e0-c34e204f9e73
+		summarizeBy: none
+		sourceColumn: observation_model_filled
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_raw_file
+		dataType: string
+		lineageTag: 907c313d-20d5-4635-aa0e-4bb298ab1f78
+		summarizeBy: none
+		sourceColumn: observation_raw_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_retrieved_at_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c2735daf-95a1-4809-9d72-7489258622da
+		summarizeBy: none
+		sourceColumn: observation_retrieved_at_utc
+
+		variation Variation
+			isDefault
+			relationship: 9135edfa-5724-42fe-bf03-f1697c7e0589
+			defaultHierarchy: LocalDateTable_640aff24-ef1e-4b14-8a50-1c669b5ffc1d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column grid_lat
+		dataType: double
+		lineageTag: c3ddc3e7-0a60-4401-a952-13f33b75559f
+		summarizeBy: sum
+		sourceColumn: grid_lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column grid_lon
+		dataType: double
+		lineageTag: 9d7b8dbf-e9e7-4cdb-b3f4-be3b8f493d39
+		summarizeBy: sum
+		sourceColumn: grid_lon
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column grid_elevation_m
+		dataType: double
+		lineageTag: e50e1992-3dd7-44ae-9c3d-630ff809a33e
+		summarizeBy: sum
+		sourceColumn: grid_elevation_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column forecast_raw_file
+		dataType: string
+		lineageTag: 8ac503d3-3c4c-4fc3-9cf8-917658ffc244
+		summarizeBy: none
+		sourceColumn: forecast_raw_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column forecast_retrieved_at_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d6f926f8-b82b-4636-8fc2-0f78dfad6e99
+		summarizeBy: none
+		sourceColumn: forecast_retrieved_at_utc
+
+		variation Variation
+			isDefault
+			relationship: 2f0467fa-c780-414d-aeac-c70dbdc5a597
+			defaultHierarchy: LocalDateTable_10c17032-4be5-4dcb-afb4-3f07e7d26632.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_excluded
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ab406e9a-e11a-41bf-8f2f-a53862d969cb
+		summarizeBy: none
+		sourceColumn: observation_excluded
+
+		annotation SummarizationSetBy = Automatic
+
+	column exclusion_reason
+		dataType: string
+		lineageTag: 297b5988-c517-4458-a822-0426a93772a4
+		summarizeBy: none
+		sourceColumn: exclusion_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_reviewed_kept
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 134c7861-c009-43e1-88e5-9cc9e51b279b
+		summarizeBy: none
+		sourceColumn: observation_reviewed_kept
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_common_sample
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bfae6a9f-1c55-423d-9ef3-8e981920ebb8
+		summarizeBy: none
+		sourceColumn: in_common_sample
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public forecast_verification' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:55432", "forecastcheck"),
+				  #"Navigation 1" = Source{[Schema = "public", Item = "forecast_verification"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

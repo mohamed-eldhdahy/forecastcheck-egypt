@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Forecastcheck"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "527776a4-026b-4f61-95f8-5ff1999aeec8"
+  }
+}

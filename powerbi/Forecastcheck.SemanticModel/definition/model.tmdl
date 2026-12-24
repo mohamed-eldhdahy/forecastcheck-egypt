@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public forecast_verification"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'public forecast_verification'
+ref table DateTableTemplate_3cb1e716-f8c1-47c9-b2de-65042d1d9bf0
+ref table LocalDateTable_fc3a881c-807b-49dc-acb5-fe372aa7a7ff
+ref table LocalDateTable_a1ebd682-c5ac-4584-bbb4-7964a94bb045
+ref table LocalDateTable_640aff24-ef1e-4b14-8a50-1c669b5ffc1d
+ref table LocalDateTable_10c17032-4be5-4dcb-afb4-3f07e7d26632
+
+ref cultureInfo en-US
+

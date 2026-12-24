@@ -1,0 +1,20 @@
+relationship 0a7f96fb-1e29-44b1-beee-1eaf1a4a0d58
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public forecast_verification'.run_init_time_utc
+	toColumn: LocalDateTable_fc3a881c-807b-49dc-acb5-fe372aa7a7ff.Date
+
+relationship 8e72ca4c-6bbd-4107-b226-6b8bfbb9ce0c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public forecast_verification'.valid_time_utc
+	toColumn: LocalDateTable_a1ebd682-c5ac-4584-bbb4-7964a94bb045.Date
+
+relationship 9135edfa-5724-42fe-bf03-f1697c7e0589
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public forecast_verification'.observation_retrieved_at_utc
+	toColumn: LocalDateTable_640aff24-ef1e-4b14-8a50-1c669b5ffc1d.Date
+
+relationship 2f0467fa-c780-414d-aeac-c70dbdc5a597
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public forecast_verification'.forecast_retrieved_at_utc
+	toColumn: LocalDateTable_10c17032-4be5-4dcb-afb4-3f07e7d26632.Date
+
