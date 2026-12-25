@@ -21,66 +21,37 @@
                   {
                     "value": "KEY FINDING",
                     "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#0F766E",
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontSize": "8pt",
-                      "color": "#152437",
-                      "fontFamily": "Segoe UI"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "The Stage 3 analysis found a pronounced daily bias cycle. Both models tended to underestimate overnight and early-morning temperatures and overestimate during the afternoon in this Cairo sample. Their relative performance also varied by individual hour.",
-                    "textStyle": {
-                      "fontSize": "18pt",
-                      "color": "#152437",
-                      "fontFamily": "Segoe UI Semibold"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontSize": "8pt",
-                      "color": "#152437",
-                      "fontFamily": "Segoe UI"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Findings describe the evaluated sample only, not Egypt in general.",
-                    "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#64748B",
-                      "fontFamily": "Segoe UI"
+                      "color": "#0f766e"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "8pt",
+                      "color": "#152437"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Forecast bias follows a pronounced diurnal cycle in this Cairo sample. Both models tend to underestimate overnight and early-morning temperatures and overestimate afternoon temperatures; ECMWF shows a larger early-morning cold bias (around 05-07 local), while both models converge toward a similar ~+1.9 °C afternoon warm bias.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "18pt",
+                      "color": "#152437"
+                    }
+                  }
+                ]
               }
             ]
           }

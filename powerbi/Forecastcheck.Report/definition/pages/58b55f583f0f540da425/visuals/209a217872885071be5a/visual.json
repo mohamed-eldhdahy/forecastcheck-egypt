@@ -21,14 +21,13 @@
                   {
                     "value": "Performance Analysis",
                     "textStyle": {
-                      "fontSize": "34pt",
-                      "color": "#152437",
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI Semibold",
-                      "fontWeight": "bold"
+                      "fontSize": "34pt",
+                      "color": "#152437"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }

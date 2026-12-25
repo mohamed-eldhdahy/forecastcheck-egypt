@@ -21,66 +21,44 @@
                   {
                     "value": "KEY FINDING",
                     "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#0F766E",
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
+                      "fontSize": "13pt",
+                      "color": "#0f766e"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
                 "textRuns": [
                   {
                     "value": " ",
                     "textStyle": {
+                      "fontFamily": "Segoe UI",
                       "fontSize": "8pt",
-                      "color": "#152437",
-                      "fontFamily": "Segoe UI"
+                      "color": "#152437"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
                 "textRuns": [
                   {
                     "value": "GFS recorded lower MAE than ECMWF across all three evaluated forecast horizons in this Cairo sample. Both models show increasing forecast error at longer lead times, with a modest positive overall bias.",
                     "textStyle": {
+                      "fontFamily": "Segoe UI Semibold",
                       "fontSize": "19pt",
-                      "color": "#152437",
-                      "fontFamily": "Segoe UI Semibold"
+                      "color": "#152437"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
                 "textRuns": [
                   {
-                    "value": " ",
-                    "textStyle": {
-                      "fontSize": "8pt",
-                      "color": "#152437",
-                      "fontFamily": "Segoe UI"
-                    }
+                    "value": ""
                   }
-                ],
-                "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "This is a finding from the evaluated sample, not a universal claim about Egypt or about all forecasting conditions.",
-                    "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#64748B",
-                      "fontFamily": "Segoe UI"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }

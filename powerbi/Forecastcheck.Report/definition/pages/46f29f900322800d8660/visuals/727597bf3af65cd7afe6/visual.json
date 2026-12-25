@@ -21,10 +21,10 @@
                   {
                     "value": "Cairo International Airport · HECA / Meteostat 62366",
                     "textStyle": {
-                      "fontSize": "14pt",
-                      "color": "#152437",
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
+                      "fontSize": "14pt",
+                      "color": "#152437"
                     }
                   }
                 ],
@@ -35,9 +35,9 @@
                   {
                     "value": "Evaluation initialization period: 2 April – 12 December 2026",
                     "textStyle": {
+                      "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
-                      "color": "#64748B",
-                      "fontFamily": "Segoe UI"
+                      "color": "#64748b"
                     }
                   }
                 ],
@@ -48,9 +48,9 @@
                   {
                     "value": "Forecast-valid times extend through 15 December 2026",
                     "textStyle": {
+                      "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
-                      "color": "#64748B",
-                      "fontFamily": "Segoe UI"
+                      "color": "#64748b"
                     }
                   }
                 ],
