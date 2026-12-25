@@ -297,6 +297,19 @@ table 'public forecast_verification'
 
 		annotation SummarizationSetBy = Automatic
 
+	column cairo_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a3e8e23-4711-49e9-8def-a3b46f1a2e7a
+		summarizeBy: none
+		sourceColumn: cairo_hour
+
+	column valid_month_utc
+		dataType: string
+		lineageTag: 9c6c4086-52ad-46c5-b1a1-6a392bafbb21
+		summarizeBy: none
+		sourceColumn: valid_month_utc
+
 	column 'Model Name' = SWITCH ( 'public forecast_verification'[model_id], "ecmwf_ifs", "ECMWF IFS", "gfs_global", "GFS Global", 'public forecast_verification'[model_id] )
 		dataType: string
 		lineageTag: 8b63aaa8-6afe-4696-9bf0-69c94d964e75
@@ -319,9 +332,9 @@ table 'public forecast_verification'
 		source =
 				let
 				  Source = PostgreSQL.Database("localhost:55432", "forecastcheck"),
-				  #"Navigation 1" = Source{[Schema = "public", Item = "forecast_verification"]}[Data]
+				  #"Native query" = Value.NativeQuery(Source, "SELECT f.*, extract(hour FROM f.valid_time_utc AT TIME ZONE 'Africa/Cairo')::int AS cairo_hour, to_char(f.valid_time_utc AT TIME ZONE 'UTC', 'YYYY-MM') AS valid_month_utc FROM public.forecast_verification f", null, [EnableFolding = true])
 				in
-				  #"Navigation 1"
+				  #"Native query"
 
 	annotation PBI_ResultType = Table
 
