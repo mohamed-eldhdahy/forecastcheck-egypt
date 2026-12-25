@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "public forecast_verification.Horizon Label",
-              "nativeQueryRef": "Horizon Label"
+              "nativeQueryRef": "Horizon Label",
+              "active": true
             }
           ]
         },
@@ -83,8 +84,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -545,6 +545,19 @@
               "expr": {
                 "Literal": {
                   "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Mean absolute temperature error (MAE, °C) across the common evaluation sample.'"
                 }
               }
             }

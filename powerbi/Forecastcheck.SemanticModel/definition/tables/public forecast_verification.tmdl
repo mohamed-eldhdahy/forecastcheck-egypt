@@ -25,7 +25,6 @@ table 'public forecast_verification'
 		formatString: 0.00
 		lineageTag: c548af63-1cd4-4532-96bf-58e07b434421
 
-
 	measure 'Bias (°C)' =
 			
 			AVERAGEX (
@@ -38,7 +37,6 @@ table 'public forecast_verification'
 			)
 		formatString: +0.00;-0.00;0.00
 		lineageTag: 95664b13-5a16-4269-89fd-9d91766c25b4
-
 
 	measure 'RMSE (°C)' =
 			
@@ -54,7 +52,6 @@ table 'public forecast_verification'
 			)
 		formatString: 0.00
 		lineageTag: 6922109c-92a9-493b-9c94-5536da1ae08d
-
 
 	measure 'ECMWF MAE (°C)' = CALCULATE ( [MAE (°C)], 'public forecast_verification'[model_id] = "ecmwf_ifs" )
 		formatString: 0.00

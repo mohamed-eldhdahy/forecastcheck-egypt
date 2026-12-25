@@ -21,26 +21,24 @@
                   {
                     "value": "Method: daily 00 UTC forecast runs · 2-metre temperature · common paired evaluation sample (5,926 records per model per horizon) · error = forecast − observation, so positive bias means overprediction · station observations are compared with nearby model grid values.",
                     "textStyle": {
+                      "fontFamily": "Segoe UI",
                       "fontSize": "11.5pt",
-                      "color": "#64748B",
-                      "fontFamily": "Segoe UI"
+                      "color": "#64748b"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               },
               {
                 "textRuns": [
                   {
                     "value": "Historical educational analysis, not an operational weather forecasting service. Forecasts: Open-Meteo Single Runs archive (CC BY 4.0). Observations: Meteostat.",
                     "textStyle": {
+                      "fontFamily": "Segoe UI",
                       "fontSize": "11.5pt",
-                      "color": "#64748B",
-                      "fontFamily": "Segoe UI"
+                      "color": "#64748b"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }

@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "public forecast_verification.cairo_hour",
-              "nativeQueryRef": "cairo_hour"
+              "nativeQueryRef": "cairo_hour",
+              "active": true
             }
           ]
         },
@@ -83,25 +84,13 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
       "dataPoint": [
         {
           "properties": {
-            "strokeColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#3678A8'"
-                    }
-                  }
-                }
-              }
-            },
             "fill": {
               "solid": {
                 "color": {
@@ -143,17 +132,6 @@
         },
         {
           "properties": {
-            "strokeColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0F766E'"
-                    }
-                  }
-                }
-              }
-            },
             "fill": {
               "solid": {
                 "color": {
